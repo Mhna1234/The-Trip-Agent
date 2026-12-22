@@ -1,4 +1,5 @@
 .env
+implementation_plan.md
 node_modules/
 venv/
 .venv/
