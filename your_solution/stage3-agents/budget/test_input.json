@@ -1,0 +1,109 @@
+{
+  "scenario": {
+    "id": "s2",
+    "trip": {
+      "start": "2027-03-11",
+      "end": "2027-03-15"
+    },
+    "group_budget_ils": 17500,
+    "abroad_only": false,
+    "travelers": [
+      {
+        "id": "noa",
+        "name": "נועה",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": null,
+        "wishes": [
+          "שקט",
+          "טבע"
+        ]
+      },
+      {
+        "id": "dana",
+        "name": "דנה",
+        "max_steps": 10,
+        "dietary": null,
+        "personal_budget_ils": null,
+        "wishes": []
+      },
+      {
+        "id": "itai",
+        "name": "איתי",
+        "max_steps": null,
+        "dietary": "vegetarian",
+        "personal_budget_ils": null,
+        "wishes": [
+          "חיי לילה"
+        ]
+      },
+      {
+        "id": "ran",
+        "name": "רן",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": 3200,
+        "wishes": []
+      },
+      {
+        "id": "yael",
+        "name": "יעל",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": null,
+        "wishes": []
+      }
+    ]
+  },
+  "destination_floors": {
+    "ETH": {
+      "feasible": true,
+      "floor_total": 6240,
+      "floor_by_category": {
+        "transport": 1200,
+        "lodging": 5040,
+        "activities": 0,
+        "documents": 0,
+        "local_transport": 0
+      },
+      "slack_ils": 11260,
+      "personal_headroom_ils": {
+        "ran": 2200
+      }
+    },
+    "ATH": {
+      "feasible": false,
+      "outcome": "infeasible",
+      "blocked_by": [
+        {
+          "code": "passport",
+          "traveler_ids": [
+            "yael"
+          ],
+          "limit": null,
+          "minimum": null
+        }
+      ]
+    },
+    "LON": {
+      "feasible": false,
+      "outcome": "infeasible",
+      "blocked_by": [
+        {
+          "code": "budget_group",
+          "traveler_ids": [],
+          "limit": 17500,
+          "minimum": 21305.0
+        },
+        {
+          "code": "budget_personal",
+          "traveler_ids": [
+            "ran"
+          ],
+          "limit": 3200,
+          "minimum": 4165.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "lodging_ils": 5040.0,
+    "transport_ils": 1200.0,
+    "activities_ils": 11260.0,
+    "other_ils": 0.0,
+    "preferred_destinations": [
+      "ETH"
+    ],
+    "rationale": "היעד היחיד האפשרי הוא ETH, כי ATH ו-LON חסומים. הרצפה של ETH נמוכה משמעותית מהתקציב, ולכן ניתן להקצות סכום גבוה לפעילויות, מה שמאפשר גמישות ומענה לרצונות המטיילים (טבע, שקט, חיי לילה). כל הקטגוריות עומדות בדרישות הרצפה."
+  },
+  "open_violations": [],
+  "attempts": 1,
+  "model": "gpt-4.1",
+  "telemetry": {
+    "calls": 1,
+    "errors": 0,
+    "prompt_tokens": 1284,
+    "completion_tokens": 122,
+    "seconds": 3.37
+  }
+}
