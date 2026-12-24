@@ -1,0 +1,43 @@
+{
+  "scenario_id": "s2",
+  "model": "gpt-4.1",
+  "temperature": 0,
+  "system_prompt_sha256": "bb97b0a6f752c6a78d968acb2191477a48f75c706f183382a3c6c8e84e33fd85",
+  "started_at": "2026-12-22T09:17:03+00:00",
+  "usage": {
+    "prompt_tokens": 8292,
+    "completion_tokens": 1428
+  },
+  "plan_status": "feasible",
+  "validator_failures": [
+    "activity: A-ETH-08 פתוחה 10:00-14:00 ביום שישי, והתוכנית 13:00-15:00",
+    "activity: A-ETH-06 פתוחה 12:00-15:00 ביום שישי, והתוכנית 19:00-20:30",
+    "activity: A-ETH-07 דורשת לפחות 180 דקות",
+    "activity: A-ETH-02 (טיול ג'יפים בהרי אילת) סגורה ביום שבת (2027-03-13)",
+    "activity: A-ETH-08 (ספא ובריכת מים מינרליים) סגורה ביום שבת (2027-03-13)",
+    "activity: A-ETH-04 (שייט שקיעה בים סוף) סגורה ביום שבת (2027-03-13)",
+    "activity: A-ETH-07 דורשת לפחות 180 דקות",
+    "budget: הסכום ב-budget.total (15300) שונה מהחישוב לפי החבילה (16080)"
+  ],
+  "validator_warnings": [],
+  "computed": {
+    "total": 16080,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 9600,
+      "activities": 3680,
+      "documents": 0,
+      "local_transport": 0
+    },
+    "per_traveler": {
+      "noa": 3050,
+      "dana": 3050,
+      "itai": 3020,
+      "ran": 3020,
+      "yael": 3940
+    }
+  },
+  "structure_problems": [
+    "leak: unexpected field summary"
+  ]
+}

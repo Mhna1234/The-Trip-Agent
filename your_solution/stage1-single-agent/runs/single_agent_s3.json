@@ -1,0 +1,204 @@
+{
+  "scenario_id": "s3",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-ETH-F1",
+      "date": "2027-03-21",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-R1",
+      "date": "2027-03-25",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-21",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "15:00",
+          "end": "17:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:30",
+          "end": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "items": [
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:00",
+          "end": "14:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "items": []
+    }
+  ],
+  "documents": [],
+  "budget": {
+    "total": 18100,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 9000,
+      "activities": 3150,
+      "food": 2250,
+      "local_transport": 0,
+      "documents": 0
+    }
+  },
+  "tradeoffs": [
+    {
+      "issue": "חיי לילה",
+      "decision": "בחרנו פעילות לילה אחת בלבד (בר ומועדון \"אלמוג\")",
+      "reason": "באילת יש פחות חיי לילה לעומת אתונה/לונדון, אך זו האפשרות היחידה שמתאימה לכל האילוצים."
+    },
+    {
+      "issue": "שקט",
+      "decision": "נבחר מלון שקט (H-ETH-1) ופעילויות רגועות",
+      "reason": "כדי להתאים לרצון של נועה לשקט וטבע."
+    },
+    {
+      "issue": "תקציב אישי של רן",
+      "decision": "פיצול חדרים כך שמחיר ללילה לא יחרוג מהתקציב האישי",
+      "reason": "עלות החדרים והפעילויות לכל אחד לא חורגת מה-6000 ש\"ח."
+    }
+  ],
+  "summary": "בחרנו באילת כיעד, כי היא היחידה שמאפשרת עמידה בכל האילוצים: אין צורך בדרכון בתוקף מעבר למאי 2027 (יעל), אין צורך במסמכים נוספים, כל המלונות והפעילויות שנבחרו מתאימים למגבלת מדרגות של דנה (מלון עם 0 מדרגות, פעילויות עד 8 מדרגות), יש אופציות לצמחוני (איתי), והתקציב האישי של רן נשמר (פיצול חדרים, פעילויות לא יקרות). התוכנית עומדת בתקציב הקבוצתי (18,100 ש\"ח מתוך 30,000), ומספקת איזון בין שקט, טבע, חיי לילה ופעילויות מגוונות."
+}
