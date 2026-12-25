@@ -83,6 +83,35 @@ def ticket_options(destination: str, direction: str, date: dt.date) -> list[Mapp
     return sorted(options, key=lambda t: (t["price_pp"], t["id"]))
 
 
+def ticket_limits(plan: Mapping) -> tuple[str, str]:
+    """Earliest activity start on arrival day and latest end on departure day, as HH:MM.
+
+    Same arithmetic as the official validator: arrival plus transfer to the hotel, and departure
+    minus the check-in buffer and the transfer to the airport or station.
+    """
+    cat = catalog()
+    info = cat.rules["destinations"][plan["destination"]]
+    timing = cat.rules["timing"]
+    earliest = latest = 0
+    for entry in plan["transport"]:
+        ticket = cat.transport[entry["transport_id"]]
+        if ticket["direction"] == "outbound":
+            earliest = _minutes(ticket["arrive"]) + info["transfer_min"]
+        else:
+            key = "flight_checkin_buffer_min" if ticket["mode"] == "flight" else "bus_buffer_min"
+            latest = _minutes(ticket["depart"]) - timing[key] - info["transfer_min"]
+    return _clock(earliest), _clock(latest)
+
+
+def _minutes(hhmm: str) -> int:
+    hours, minutes = hhmm.split(":")
+    return int(hours) * 60 + int(minutes)
+
+
+def _clock(minutes: int) -> str:
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
 @dataclass(frozen=True)
 class CostBreakdown:
     total: float

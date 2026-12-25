@@ -257,6 +257,14 @@ def analyze(scenario: Scenario, relaxed: Iterable[str] = ()) -> Analysis:
     return Analysis(outcome, relaxed, reasons=full.reasons)
 
 
+def by_destination(scenario: Scenario) -> dict[str, Analysis]:
+    """The cheapest legal plan (or the reasons it is blocked) for each allowed destination."""
+    return {
+        d: analyze(scenario.model_copy(update={"destinations_allowed": [d]}))
+        for d in scenario.destinations_allowed
+    }
+
+
 def alternatives(scenario: Scenario, minimum: int = 2) -> list[Analysis]:
     """Feasible plans under minimal relaxations, smallest relaxation sets first.
 

@@ -1,0 +1,314 @@
+{
+  "trip_days": [
+    {
+      "date": "2027-03-11",
+      "weekday": "thu"
+    },
+    {
+      "date": "2027-03-12",
+      "weekday": "fri"
+    },
+    {
+      "date": "2027-03-13",
+      "weekday": "sat"
+    },
+    {
+      "date": "2027-03-14",
+      "weekday": "sun"
+    },
+    {
+      "date": "2027-03-15",
+      "weekday": "mon"
+    }
+  ],
+  "first_day_earliest_start": "13:30",
+  "last_day_latest_end": "08:00",
+  "left_for_activities_ils": 11260,
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "max_steps": null,
+      "dietary": null,
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "left_before_personal_cap_ils": null
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "max_steps": 10,
+      "dietary": null,
+      "wishes": [],
+      "left_before_personal_cap_ils": null
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "max_steps": null,
+      "dietary": "vegetarian",
+      "wishes": [
+        "חיי לילה"
+      ],
+      "left_before_personal_cap_ils": null
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "max_steps": null,
+      "dietary": null,
+      "wishes": [],
+      "left_before_personal_cap_ils": 2200
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "max_steps": null,
+      "dietary": null,
+      "wishes": [],
+      "left_before_personal_cap_ils": null
+    }
+  ],
+  "activities": [
+    {
+      "id": "A-ETH-01",
+      "name": "שנורקלינג בשמורת חוף האלמוגים",
+      "category": "nature",
+      "price_pp": 45,
+      "duration_min": 180,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "open": "08:30",
+      "close": "17:00",
+      "hours_override": {},
+      "steps": 8,
+      "quiet": true,
+      "vegetarian_ok": null
+    },
+    {
+      "id": "A-ETH-02",
+      "name": "טיול ג'יפים בהרי אילת",
+      "category": "nature",
+      "price_pp": 220,
+      "duration_min": 300,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "08:00",
+      "close": "17:00",
+      "hours_override": {
+        "fri": [
+          "08:00",
+          "14:00"
+        ]
+      },
+      "steps": 2,
+      "quiet": false,
+      "vegetarian_ok": null
+    },
+    {
+      "id": "A-ETH-03",
+      "name": "המצפה התת-ימי",
+      "category": "culture",
+      "price_pp": 95,
+      "duration_min": 120,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "09:00",
+      "close": "16:00",
+      "hours_override": {
+        "fri": [
+          "09:00",
+          "13:00"
+        ]
+      },
+      "steps": 40,
+      "quiet": false,
+      "vegetarian_ok": null
+    },
+    {
+      "id": "A-ETH-04",
+      "name": "שייט שקיעה בים סוף",
+      "category": "relax",
+      "price_pp": 120,
+      "duration_min": 120,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "17:00",
+      "close": "19:00",
+      "hours_override": {},
+      "steps": 6,
+      "quiet": true,
+      "vegetarian_ok": null
+    },
+    {
+      "id": "A-ETH-05",
+      "name": "מסעדת דגים \"הנמל\"",
+      "category": "food",
+      "price_pp": 180,
+      "duration_min": 90,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "12:00",
+      "close": "23:00",
+      "hours_override": {
+        "fri": [
+          "12:00",
+          "15:00"
+        ]
+      },
+      "steps": 0,
+      "quiet": false,
+      "vegetarian_ok": false
+    },
+    {
+      "id": "A-ETH-06",
+      "name": "מסעדה צמחונית \"הפרדס\"",
+      "category": "food",
+      "price_pp": 140,
+      "duration_min": 90,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "12:00",
+      "close": "22:00",
+      "hours_override": {
+        "fri": [
+          "12:00",
+          "15:00"
+        ]
+      },
+      "steps": 0,
+      "quiet": false,
+      "vegetarian_ok": true
+    },
+    {
+      "id": "A-ETH-07",
+      "name": "בר ומועדון \"אלמוג\"",
+      "category": "nightlife",
+      "price_pp": 90,
+      "duration_min": 180,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "open": "20:30",
+      "close": "23:30",
+      "hours_override": {},
+      "steps": 0,
+      "quiet": false,
+      "vegetarian_ok": null
+    },
+    {
+      "id": "A-ETH-08",
+      "name": "ספא ובריכת מים מינרליים",
+      "category": "relax",
+      "price_pp": 160,
+      "duration_min": 120,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "10:00",
+      "close": "18:00",
+      "hours_override": {
+        "fri": [
+          "10:00",
+          "14:00"
+        ]
+      },
+      "steps": 0,
+      "quiet": true,
+      "vegetarian_ok": null
+    },
+    {
+      "id": "A-ETH-09",
+      "name": "מסעדת בשרים \"האש\"",
+      "category": "food",
+      "price_pp": 220,
+      "duration_min": 90,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "open": "12:00",
+      "close": "23:00",
+      "hours_override": {},
+      "steps": 0,
+      "quiet": false,
+      "vegetarian_ok": false
+    },
+    {
+      "id": "A-ETH-10",
+      "name": "ברים בטיילת - ערב קוקטיילים",
+      "category": "nightlife",
+      "price_pp": 110,
+      "duration_min": 150,
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "open": "21:00",
+      "close": "23:30",
+      "hours_override": {},
+      "steps": 2,
+      "quiet": false,
+      "vegetarian_ok": null
+    }
+  ]
+}

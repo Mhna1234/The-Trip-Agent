@@ -6,10 +6,9 @@ The payload models are also what the LLM fills in, so they avoid free-form dicti
 """
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, model_validator
 
-from ..config import MAX_ROUNDS
-from .models import Day, Destination, Document, Lodging, Tradeoff, TransportItem
+from .models import Day, Destination, Tradeoff
 
 AgentName = Literal["travel_agent", "budget", "logistics", "itinerary"]
 Detector = Literal["travel_agent", "budget", "logistics", "itinerary", "oracle"]
@@ -67,10 +66,6 @@ REPAIR_OWNERS: dict[str, tuple[AgentName, ...]] = {
     "unknown_activity_id": ("itinerary",),
     "format": ("travel_agent",),
 }
-
-
-def repair_owners(constraint_id: str) -> tuple[AgentName, ...]:
-    return REPAIR_OWNERS[constraint_id]
 
 
 class _Message(BaseModel):
@@ -143,20 +138,6 @@ class AgentReview(_Message):
         return self
 
 
-class RevisionRequest(_Message):
-    proposal_id: str
-    target_agent: AgentName
-    violations: list[ConstraintViolation] = Field(min_length=1)
-    round: int = Field(ge=1, le=MAX_ROUNDS)
-
-    @model_validator(mode="after")
-    def _violations_belong_to_target(self):
-        wrong = [v.constraint_id for v in self.violations if v.repair_owner != self.target_agent]
-        if wrong:
-            raise ValueError(f"violations {wrong} are not owned by {self.target_agent}")
-        return self
-
-
 class BudgetAssessment(_Message):
     """Recommended split of the budget. Flexible: the scenario's limits stay mandatory."""
 
@@ -169,11 +150,9 @@ class BudgetAssessment(_Message):
 
 
 class LogisticsProposal(_Message):
+    """The LLM only chooses; the transport, hotel and documents come from the code-built menu."""
+
     destination: Destination
-    traveler_ids: list[str]
-    transport: list[TransportItem]
-    lodging: list[Lodging]
-    documents: list[Document]
     tradeoffs: list[Tradeoff]
     rationale: str
 
@@ -184,25 +163,5 @@ class ItineraryProposal(_Message):
     rationale: str
 
 
-Payload = BudgetAssessment | LogisticsProposal | ItineraryProposal
-PAYLOAD_OF_AGENT: dict[str, type[BaseModel]] = {
-    "budget": BudgetAssessment,
-    "logistics": LogisticsProposal,
-    "itinerary": ItineraryProposal,
-}
-
-
-class AgentProposal(_Message):
-    """Envelope added by code around what the LLM returned."""
-
-    proposal_id: str
-    agent_id: Literal["budget", "logistics", "itinerary"]
-    round: int = Field(ge=1, le=MAX_ROUNDS)
-    payload: Payload
-
-    @model_validator(mode="after")
-    def _payload_matches_agent(self):
-        expected = PAYLOAD_OF_AGENT[self.agent_id]
-        if not isinstance(self.payload, expected):
-            raise ValueError(f"{self.agent_id} proposals must carry a {expected.__name__}")
-        return self
+class HumanQuestion(_Message):
+    question_for_human: str

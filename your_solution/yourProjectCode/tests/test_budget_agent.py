@@ -8,7 +8,6 @@ from trip_team.core.feasibility import analyze
 from trip_team.core.protocol import BudgetAssessment
 from trip_team.core.review import assemble_plan
 from trip_team.core.world import load_scenario_model
-from trip_team.infrastructure.llm import LLMError
 
 STAGE3_BUDGET = SOLUTION_DIR / "stage3-agents" / "budget"
 
@@ -74,53 +73,35 @@ def test_unrealistic_allocations_are_caught(overrides, expected_text):
     assert all(p.constraint_id == "allocation" and p.repair_owner == "budget" for p in problems)
 
 
-def test_first_good_answer_is_accepted_without_correction(scripted_llm):
+def test_assessment_prompt_carries_only_scenario_and_floors(scripted_llm):
     scenario = load_scenario_model("s2")
     llm = scripted_llm(assessment())
-    result = budget.assess_budget(scenario, llm)
-    assert result.ok and result.attempts == 1 and len(llm.calls) == 1
+    result = budget.assess_budget(scenario, llm, s2_floors())
+    assert result == assessment() and len(llm.calls) == 1
     sent = llm.calls[0]
-    assert sent["agent"] == "budget" and sent["model"] is BudgetAssessment
+    assert sent["model"] is BudgetAssessment
     data = json.loads(sent["user"])
     assert data["scenario"]["group_budget_ils"] == 17500
     assert "destination_floors" in data
     assert "אתה סוכן התקציב" in sent["system"]
 
 
-def test_a_bad_answer_is_corrected_with_the_problems_in_the_next_prompt(scripted_llm):
+def test_a_veto_sends_the_problems_and_the_previous_answer_back(scripted_llm):
     scenario = load_scenario_model("s2")
-    llm = scripted_llm(assessment(activities_ils=99999), assessment())
-    result = budget.assess_budget(scenario, llm)
-    assert result.ok and result.attempts == 2
-    second = llm.calls[1]["user"]
+    floors = s2_floors()
+    bad = assessment(activities_ils=99999)
+    problems = budget.check_assessment(scenario, bad, floors)
+    llm = scripted_llm(assessment())
+    budget.assess_budget(scenario, llm, floors, previous=bad, violations=problems)
+    second = llm.calls[0]["user"]
     assert "תיקון נדרש" in second and "exceeds the group budget" in second
     assert '"activities_ils": 99999' in second
 
 
-def test_corrections_are_bounded_and_open_problems_are_reported(scripted_llm):
-    scenario = load_scenario_model("s2")
-    bad = assessment(activities_ils=99999)
-    llm = scripted_llm(bad, bad, bad, bad)
-    result = budget.assess_budget(scenario, llm, max_corrections=2)
-    assert not result.ok and result.attempts == 3 and len(llm.calls) == 3
-    assert result.assessment is not None and result.violations
-
-
-def test_llm_failure_is_not_swallowed(scripted_llm):
-    llm = scripted_llm(LLMError("budget: API down"))
-    with pytest.raises(LLMError):
-        budget.assess_budget(load_scenario_model("s2"), llm)
-
-
-def test_no_llm_call_when_no_destination_is_feasible(scripted_llm):
-    scenario = load_scenario_model("s4")
-    llm = scripted_llm()
-    result = budget.assess_budget(scenario, llm)
-    assert result.assessment is None and llm.calls == []
-    assert not result.ok
-    group = next(v for v in result.violations if v.constraint_id == "group_budget")
-    assert (group.expected_value, group.actual_value) == (17000, 21305)
-    assert (group.detected_by, group.repair_owner) == ("budget", "logistics")
+def test_floors_show_that_s4_has_no_feasible_destination():
+    floors = budget.destination_floors(load_scenario_model("s4"))
+    assert not any(info["feasible"] for info in floors.values())
+    assert any(r["code"] == "budget_group" for f in floors.values() for r in f["blocked_by"])
 
 
 def test_review_approves_an_affordable_plan_and_vetoes_an_unaffordable_one():
@@ -144,7 +125,7 @@ def test_review_ignores_problems_outside_the_budget_domain():
 
 def test_assembled_plan_is_reviewed_like_any_other():
     s2 = load_scenario_model("s2")
-    assert budget.review(s2, assemble_plan(s2)).status == "approved"
+    assert budget.review(s2, assemble_plan(s2, analyze(s2).plan)).status == "approved"
 
 
 def test_agent_md_contains_the_prompt_that_is_actually_used():

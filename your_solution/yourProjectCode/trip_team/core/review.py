@@ -9,7 +9,7 @@ import copy
 import re
 from collections.abc import Iterable
 
-from .models import Scenario
+from .models import Scenario, Tradeoff
 from .oracle import category, check_plan
 from .protocol import (
     AgentName,
@@ -17,7 +17,6 @@ from .protocol import (
     ConstraintViolation,
     Detector,
     ItineraryProposal,
-    LogisticsProposal,
     new_violation,
 )
 from .tools import cost_breakdown
@@ -188,25 +187,16 @@ def review_as(
 
 def assemble_plan(
     scenario: Scenario,
-    logistics: LogisticsProposal | None = None,
+    skeleton: dict,
     itinerary: ItineraryProposal | None = None,
+    tradeoffs: Iterable[Tradeoff] = (),
 ) -> dict:
-    """Combines the specialists' proposals into a trip_plan with our own computed budget."""
-    plan: dict = {"scenario_id": scenario.scenario_id, "status": "feasible"}
-    tradeoffs = []
-    if logistics:
-        plan |= {
-            "destination": logistics.destination,
-            "traveler_ids": list(logistics.traveler_ids),
-            "transport": [t.model_dump(exclude_none=True) for t in logistics.transport],
-            "lodging": [x.model_dump(exclude_none=True) for x in logistics.lodging],
-            "documents": [d.model_dump(exclude_none=True) for d in logistics.documents],
-        }
-        tradeoffs += logistics.tradeoffs
+    """The chosen skeleton plus the itinerary, with our own computed budget."""
+    plan = {k: v for k, v in skeleton.items() if k != "budget"}
+    notes = [*tradeoffs, *(itinerary.tradeoffs if itinerary else [])]
     if itinerary:
         plan["days"] = [d.model_dump(exclude_none=True) for d in itinerary.days]
-        tradeoffs += itinerary.tradeoffs
-    if tradeoffs:
-        plan["tradeoffs"] = [t.model_dump(exclude_none=True) for t in tradeoffs]
+    if notes:
+        plan["tradeoffs"] = [t.model_dump(exclude_none=True) for t in notes]
     plan["budget"] = cost_breakdown(scenario, plan).as_budget()
     return plan

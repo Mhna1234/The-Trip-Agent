@@ -8,7 +8,7 @@ from trip_team.core import review
 from trip_team.core.feasibility import analyze
 from trip_team.core.models import Scenario
 from trip_team.core.oracle import check_final_plan
-from trip_team.core.protocol import ItineraryProposal, LogisticsProposal
+from trip_team.core.protocol import ItineraryProposal
 from trip_team.core.world import load_scenario, load_scenario_model
 
 RUNS = SOLUTION_DIR / "stage1-single-agent" / "runs"
@@ -226,15 +226,6 @@ def test_own_violations_filters_by_repair_owner():
 def test_assembled_plan_from_proposals_passes_the_final_gate():
     scenario = load_scenario_model("s2")
     base = analyze(scenario).plan
-    logistics = LogisticsProposal(
-        destination=base["destination"],
-        traveler_ids=base["traveler_ids"],
-        transport=base["transport"],
-        lodging=base["lodging"],
-        documents=base["documents"],
-        tradeoffs=[],
-        rationale="cheapest legal option",
-    )
     itinerary = ItineraryProposal(
         days=[
             {
@@ -254,12 +245,12 @@ def test_assembled_plan_from_proposals_passes_the_final_gate():
         ],
         rationale="x",
     )
-    plan = review.assemble_plan(scenario, logistics, itinerary)
+    plan = review.assemble_plan(scenario, base, itinerary)
     assert "days" in plan and plan["tradeoffs"][0]["traveler_id"] == "noa"
     failures, _, computed = check_final_plan("s2", plan)
     assert failures == []
     assert plan["budget"]["total"] == computed["total"] == base["budget"]["total"] + 5 * 45
-    assert "days" not in review.assemble_plan(scenario, logistics)
+    assert "days" not in review.assemble_plan(scenario, base)
 
 
 def test_assembled_plan_has_no_null_fields():
@@ -267,5 +258,5 @@ def test_assembled_plan_has_no_null_fields():
     itinerary = ItineraryProposal(
         days=[], tradeoffs=[{"issue": "a", "decision": "b", "reason": "c"}], rationale="x"
     )
-    plan = review.assemble_plan(scenario, itinerary=itinerary)
+    plan = review.assemble_plan(scenario, analyze(scenario).plan, itinerary)
     assert plan["tradeoffs"] == [{"issue": "a", "decision": "b", "reason": "c"}]

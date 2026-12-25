@@ -6,11 +6,10 @@ computed by code: the cheapest legal plan per destination (feasibility.py) and a
 """
 import argparse
 import json
-from dataclasses import dataclass, field
 from pathlib import Path
 
-from trip_team.config import MODEL, SOLUTION_DIR
-from trip_team.core.feasibility import Outcome, analyze
+from trip_team.config import MODEL
+from trip_team.core.feasibility import Analysis, Outcome, by_destination
 from trip_team.core.models import Scenario
 from trip_team.core.protocol import (
     AgentReview,
@@ -20,33 +19,21 @@ from trip_team.core.protocol import (
 )
 from trip_team.core.review import check_plan_violations, review_as
 from trip_team.core.world import load_scenario_model
-from trip_team.infrastructure.llm import LLM, LLMError, OpenAILLM, Telemetry
+from trip_team.llm import ask, get_llm
+
+from .common import feedback_text, save_stage3
 
 PROMPT_PATH = Path(__file__).parent / "prompts" / "budget.md"
-STAGE3_DIR = SOLUTION_DIR / "stage3-agents" / "budget"
 
 
-@dataclass
-class BudgetResult:
-    assessment: BudgetAssessment | None
-    floors: dict
-    violations: list[ConstraintViolation] = field(default_factory=list)
-    attempts: int = 0
-
-    @property
-    def ok(self) -> bool:
-        return self.assessment is not None and not self.violations
-
-
-def destination_floors(scenario: Scenario) -> dict:
+def destination_floors(scenario: Scenario, options: dict[str, Analysis] | None = None) -> dict:
     """Cheapest legal plan per allowed destination, computed by code, or why it is blocked."""
+    options = options or by_destination(scenario)
     caps = {
         t.id: t.personal_budget_ils for t in scenario.travelers if t.personal_budget_ils is not None
     }
     floors = {}
-    for destination in scenario.destinations_allowed:
-        alone = scenario.model_copy(update={"destinations_allowed": [destination]})
-        result = analyze(alone)
+    for destination, result in options.items():
         if result.outcome is Outcome.FEASIBLE:
             cost = result.cost
             floors[destination] = {
@@ -71,29 +58,6 @@ def destination_floors(scenario: Scenario) -> dict:
                 ],
             }
     return floors
-
-
-def floor_violations(scenario: Scenario, floors: dict) -> list[ConstraintViolation]:
-    """Budget vetoes when even the cheapest legal plan of a destination is too expensive."""
-    found = []
-    for destination, info in floors.items():
-        for reason in info.get("blocked_by", []):
-            if reason["code"] not in ("budget_group", "budget_personal"):
-                continue
-            group = reason["code"] == "budget_group"
-            found.append(
-                new_violation(
-                    "group_budget" if group else "personal_budget",
-                    "budget",
-                    f"{destination}: the cheapest legal plan costs {reason['minimum']:g}, "
-                    f"above the limit {reason['limit']:g}",
-                    repair_owner="logistics",
-                    traveler_ids=tuple(reason["traveler_ids"]),
-                    expected=reason["limit"],
-                    actual=reason["minimum"],
-                )
-            )
-    return found
 
 
 def check_assessment(
@@ -170,33 +134,12 @@ def _context(scenario: Scenario, floors: dict) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1)
 
 
-def assess_budget(scenario: Scenario, llm: LLM, max_corrections: int = 2) -> BudgetResult:
-    """Recommends an allocation. Up to `max_corrections` self-corrections after the first try."""
-    floors = destination_floors(scenario)
-    if not any(info["feasible"] for info in floors.values()):
-        return BudgetResult(None, floors, floor_violations(scenario, floors))
-
-    system = PROMPT_PATH.read_text(encoding="utf-8")
-    context = _context(scenario, floors)
-    user = context
-    assessment, problems = None, []
-    for attempt in range(1, max_corrections + 2):
-        assessment = llm.ask(
-            agent="budget", system=system, user=user, response_model=BudgetAssessment
-        )
-        problems = check_assessment(scenario, assessment, floors)
-        if not problems:
-            return BudgetResult(assessment, floors, [], attempt)
-        listed = "\n".join(
-            f"- {v.explanation} (expected {v.expected_value}, actual {v.actual_value})"
-            for v in problems
-        )
-        previous = assessment.model_dump_json(indent=1)
-        user = (
-            f"{context}\n\n## תיקון נדרש\nהתשובה הקודמת שלך:\n{previous}\n"
-            f"הבעיות שנמצאו:\n{listed}\nתקן את התשובה."
-        )
-    return BudgetResult(assessment, floors, problems, max_corrections + 1)
+def assess_budget(
+    scenario: Scenario, llm, floors: dict, previous=None, violations=()
+) -> BudgetAssessment:
+    """One LLM call. `previous` and `violations` are set when the Travel Agent asks for a fix."""
+    user = _context(scenario, floors) + feedback_text(previous, violations)
+    return ask(llm, BudgetAssessment, PROMPT_PATH.read_text(encoding="utf-8"), user)
 
 
 def review(scenario: Scenario, plan: dict, proposal_id: str = "proposal") -> AgentReview:
@@ -208,33 +151,17 @@ def review(scenario: Scenario, plan: dict, proposal_id: str = "proposal") -> Age
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stage 3: run the budget agent on one scenario.")
     parser.add_argument("scenario", help="e.g. s2")
-    args = parser.parse_args()
+    scenario = load_scenario_model(parser.parse_args().scenario)
 
-    scenario = load_scenario_model(args.scenario)
-    telemetry = Telemetry()
-    llm = OpenAILLM(telemetry=telemetry)
     floors = destination_floors(scenario)
-    try:
-        result = assess_budget(scenario, llm)
-    except LLMError as exc:
-        print(f"execution failure: {exc}")
-        raise SystemExit(1) from exc
-
-    STAGE3_DIR.mkdir(parents=True, exist_ok=True)
-    test_input = json.loads(_context(scenario, floors))
-    (STAGE3_DIR / "test_input.json").write_text(
-        json.dumps(test_input, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    assessment = assess_budget(scenario, get_llm(), floors)
+    problems = check_assessment(scenario, assessment, floors)
     output = {
-        "assessment": result.assessment.model_dump() if result.assessment else None,
-        "open_violations": [v.model_dump() for v in result.violations],
-        "attempts": result.attempts,
+        "assessment": assessment.model_dump(),
+        "open_violations": [v.model_dump() for v in problems],
         "model": MODEL,
-        "telemetry": telemetry.totals(),
     }
-    (STAGE3_DIR / "test_output.json").write_text(
-        json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    save_stage3("budget", json.loads(_context(scenario, floors)), output)
     print(json.dumps(output, ensure_ascii=False, indent=2))
 
 

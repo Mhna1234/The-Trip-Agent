@@ -1,19 +1,23 @@
-import pytest
+﻿import pytest
 
 
 class ScriptedLLM:
-    """Plays back prepared answers and records what the agent sent."""
+    """A stand-in for the chat model: plays back prepared answers and records the prompts."""
 
     def __init__(self, *answers):
         self.answers = list(answers)
         self.calls = []
 
-    def ask(self, *, agent, system, user, response_model):
-        self.calls.append({"agent": agent, "system": system, "user": user, "model": response_model})
-        answer = self.answers.pop(0)
-        if isinstance(answer, Exception):
-            raise answer
-        return answer
+    def with_structured_output(self, model):
+        outer = self
+
+        class _Structured:
+            def invoke(self, messages):
+                call = {"model": model, "system": messages[0][1], "user": messages[1][1]}
+                outer.calls.append(call)
+                return outer.answers.pop(0)
+
+        return _Structured()
 
 
 @pytest.fixture

@@ -1,0 +1,87 @@
+{
+  "travelers": [
+    {
+      "id": "noa",
+      "name": "נועה",
+      "wishes": [
+        "שקט",
+        "טבע"
+      ],
+      "max_steps": null
+    },
+    {
+      "id": "dana",
+      "name": "דנה",
+      "wishes": [],
+      "max_steps": 10
+    },
+    {
+      "id": "itai",
+      "name": "איתי",
+      "wishes": [
+        "חיי לילה"
+      ],
+      "max_steps": null
+    },
+    {
+      "id": "ran",
+      "name": "רן",
+      "wishes": [],
+      "max_steps": null
+    },
+    {
+      "id": "yael",
+      "name": "יעל",
+      "wishes": [],
+      "max_steps": null
+    }
+  ],
+  "budget_agent": {
+    "preferred_destinations": [
+      "ETH"
+    ],
+    "rationale": "היעד היחיד האפשרי הוא ETH, כי ATH ו-LON חסומים. הרצפה של ETH נמוכה משמעותית מהתקציב, ולכן ניתן להקצות סכום גבוה לפעילויות, מה שמתאים לרצונות המטיילים (טבע, חיי לילה). כל הקטגוריות עומדות בדרישות הרצפה."
+  },
+  "menu": [
+    {
+      "destination": "ETH",
+      "name": "אילת",
+      "floor_total_ils": 6240,
+      "left_for_activities_ils": 11260,
+      "transport": [
+        {
+          "id": "T-ETH-B1",
+          "mode": "bus",
+          "direction": "outbound",
+          "depart": "08:00",
+          "arrive": "13:00",
+          "price_pp": 120
+        },
+        {
+          "id": "T-ETH-B2",
+          "mode": "bus",
+          "direction": "return",
+          "depart": "09:00",
+          "arrive": "14:00",
+          "price_pp": 120
+        }
+      ],
+      "hotels": [
+        {
+          "id": "H-ETH-2",
+          "name": "מלון \"הטיילת\" - במרכז הבילוי",
+          "stars": 3,
+          "quiet": false,
+          "steps": 4
+        },
+        {
+          "id": "H-ETH-3",
+          "name": "אכסניית \"הר\"",
+          "stars": 2,
+          "quiet": false,
+          "steps": 24
+        }
+      ]
+    }
+  ]
+}
