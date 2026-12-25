@@ -13,8 +13,19 @@ from trip_team.config import MODEL
 from trip_team.core.feasibility import analyze
 from trip_team.core.models import Scenario
 from trip_team.core.protocol import AgentReview, ItineraryProposal
-from trip_team.core.review import assemble_plan, check_plan_violations, review_as
-from trip_team.core.tools import cost_breakdown, ticket_limits, trip_window, weekday
+from trip_team.core.review import (
+    activity_wish_tradeoffs,
+    assemble_plan,
+    check_plan_violations,
+    review_as,
+)
+from trip_team.core.tools import (
+    cost_breakdown,
+    runnable_activities,
+    ticket_limits,
+    trip_window,
+    weekday,
+)
 from trip_team.core.world import catalog, load_scenario_model
 from trip_team.llm import ask, get_llm
 
@@ -30,12 +41,22 @@ ACTIVITY_FIELDS = (
 def _context(scenario: Scenario, skeleton: dict) -> str:
     start, _, nights = trip_window(scenario)
     cost = cost_breakdown(scenario, skeleton)
-    caps = {t.id: t.personal_budget_ils for t in scenario.travelers}
+    travelers = [t for t in scenario.travelers if t.id in cost.per_traveler]
+    caps = {t.id: t.personal_budget_ils for t in travelers}
     earliest, latest = ticket_limits(skeleton)
+    activities = [a for a in catalog().activities.values() if a["city"] == skeleton["destination"]]
+    dates = [start + dt.timedelta(days=n) for n in range(nights + 1)]
     data = {
         "trip_days": [
-            {"date": str(d), "weekday": weekday(d)}
-            for d in (start + dt.timedelta(days=n) for n in range(nights + 1))
+            {
+                "date": str(d),
+                "weekday": weekday(d),
+                "runnable_activities": [
+                    f"{i} {w[0]}-{w[1]}"
+                    for i, w in runnable_activities(skeleton, scenario, d).items()
+                ],
+            }
+            for d in dates
         ],
         "first_day_earliest_start": earliest,
         "last_day_latest_end": latest,
@@ -51,12 +72,16 @@ def _context(scenario: Scenario, skeleton: dict) -> str:
                     None if caps[t.id] is None else caps[t.id] - cost.per_traveler[t.id]
                 ),
             }
-            for t in scenario.travelers
+            for t in travelers
         ],
         "activities": [
-            {k: a[k] for k in ACTIVITY_FIELDS}
-            for a in catalog().activities.values()
-            if a["city"] == skeleton["destination"]
+            {
+                **{k: a[k] for k in ACTIVITY_FIELDS},
+                "steps_blocked_for": [
+                    t.id for t in travelers if t.max_steps is not None and a["steps"] > t.max_steps
+                ],
+            }
+            for a in activities
         ],
     }
     return json.dumps(data, ensure_ascii=False, indent=1, default=dict)
@@ -66,7 +91,10 @@ def propose(
     scenario: Scenario, llm, skeleton: dict, previous=None, violations=()
 ) -> ItineraryProposal:
     user = _context(scenario, skeleton) + feedback_text(previous, violations)
-    return ask(llm, ItineraryProposal, PROMPT_PATH.read_text(encoding="utf-8"), user)
+    proposal = ask(llm, ItineraryProposal, PROMPT_PATH.read_text(encoding="utf-8"), user)
+    # Wish tradeoffs are facts about the schedule, so code states them instead of the model.
+    notes = activity_wish_tradeoffs(scenario, skeleton, proposal)
+    return proposal.model_copy(update={"tradeoffs": notes})
 
 
 def review(scenario: Scenario, plan: dict, proposal_id: str = "proposal") -> AgentReview:

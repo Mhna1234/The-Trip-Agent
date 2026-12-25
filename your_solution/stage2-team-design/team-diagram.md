@@ -15,7 +15,7 @@ flowchart TD
     TA --> G["בדיקה דטרמיניסטית סופית<br/>(הבודק הרשמי validate.py)"]
     G -->|עבר| F["trip_plan: feasible"]
     G -->|"נפסל: תיקון, עד 3 סבבים"| TA
-    TA -->|"הוכח שאי אפשר"| H["trip_plan: infeasible<br/>חלופות + question_for_human"]
+    TA -->|"הוכח שאי אפשר"| H["trip_plan: infeasible<br/>חלופות עם מסלול מלא + question_for_human"]
     H -.-> N["נועה מחליטה"]
 ```
 
@@ -43,17 +43,14 @@ sequenceDiagram
     participant L as logistics
     participant B as budget
     participant I as itinerary
-    TA->>L: בקשת הצעה (סבב 1)
-    L-->>TA: propose: יעד, תחבורה, מלון
-    TA->>B: בדיקת עלות ההצעה
-    B-->>TA: approve
-    TA->>I: בקשת מסלול על בסיס ההצעה
+    TA->>B: בקשת דירוג יעדים וחלוקת תקציב (סבב 1)
+    B-->>TA: propose: דירוג יעדים
+    TA->>L: בקשת בחירת יעד מתוך תפריט חוקי
+    L-->>TA: propose: יעד
+    TA->>I: בקשת מסלול על בסיס הלוגיסטיקה
     I-->>TA: propose: מסלול יומי
-    TA->>B: בדיקת עלות הפעילויות
-    B-->>TA: veto: חריגה מתקרה אישית
-    TA->>I: revise: להחליף פעילות יקרה (סבב 2)
+    TA->>TA: ביקורת משולבת של הבודק הרשמי
+    TA->>I: veto: חפיפה בין שתי פעילויות. revise (סבב 2)
     I-->>TA: revise: מסלול מתוקן
-    TA->>B: בדיקה חוזרת
-    B-->>TA: approve
-    TA->>TA: בדיקה סופית עברה, approve
+    TA->>TA: ביקורת משולבת עברה, approve
 ```

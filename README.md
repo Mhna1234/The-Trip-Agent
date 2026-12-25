@@ -11,6 +11,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 python -m pip install -r requirements.txt
 cp .env.example .env   # ממלאים OPENAI_API_KEY
 python -m trip_team.run_all && python ../../instructions_and_data/selfValidationTool/validate.py
+# ב-Windows להגדיר קודם PYTHONUTF8=1 (PowerShell: $env:PYTHONUTF8=1) כדי שהבודק יציג עברית
 ```
 
 **מה איפה:** `your_solution/stage1-single-agent` (סוכן יחיד ויומן כשלים), `stage2-team-design` (תפקידים ותרשים), `stage3-agents` (סוכן בכל תיקייה עם קלט ופלט אמיתיים), `stage4-travel-agent` (סוכן הנסיעות, זרימה וכללים), `outputs` (שמונת הקבצים), `yourProjectCode` (הקוד והבדיקות).

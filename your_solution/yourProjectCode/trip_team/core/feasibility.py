@@ -286,8 +286,11 @@ def alternatives(scenario: Scenario, minimum: int = 2) -> list[Analysis]:
     return sorted(found, key=lambda a: (len(a.relaxed), a.cost.total, sorted(a.relaxed)))
 
 
-def as_alternative(analysis: Analysis) -> dict:
-    """A relaxed plan in the official `alternatives` format (plan fields plus `relaxes`)."""
-    plan = {k: v for k, v in analysis.plan.items() if k != "scenario_id"}
-    plan["relaxes"] = [r for r in RELAXATIONS if r in analysis.relaxed]
-    return plan
+def as_alternative(analysis: Analysis, plan: dict | None = None) -> dict:
+    """A relaxed plan in the official `alternatives` format (plan fields plus `relaxes`).
+
+    `plan` is the same plan after an itinerary was added; by default the code-built skeleton.
+    """
+    body = {k: v for k, v in (plan or analysis.plan).items() if k != "scenario_id"}
+    body["relaxes"] = [r for r in RELAXATIONS if r in analysis.relaxed]
+    return body

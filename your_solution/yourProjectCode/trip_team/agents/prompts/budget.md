@@ -12,7 +12,8 @@
 2. החלוקה שלך גמישה, אבל הסכום של ארבעת השדות (lodging_ils, transport_ils, activities_ils, other_ils) לא יעלה על התקציב הקבוצתי.
 3. עבור היעד הראשון ב-preferred_destinations, כל קטגוריה לא תפחת מהרצפה שלו: lodging_ils לפחות floor_by_category.lodging, transport_ils לפחות floor_by_category.transport, other_ils לפחות floor_by_category.documents ועוד floor_by_category.local_transport.
 4. את מה שנשאר מעל הרצפה הקצה ל-activities_ils, כדי לתת מקום לרצונות המטיילים. personal_headroom_ils מראה כמה כל מטייל עם תקרה אישית יכול עוד להוציא.
-5. preferred_destinations: רק יעדים עם feasible=true, מהמתאים ביותר לפחות מתאים. שקול את רצונות המטיילים (שקט, טבע, חיי לילה) ואת הרווח הכספי שנשאר.
+5. preferred_destinations: רק יעדים עם feasible=true, מהמתאים ביותר לפחות מתאים, לפי הרווח הכספי: slack_ils גבוה יותר ו-personal_headroom_ils נוח יותר קודם. אין לך נתונים על מלונות ופעילויות, ולכן אל תטען שיעד מתאים יותר או פחות לרצון מסוים (שקט, טבע, חיי לילה) ואל תתאר מאפיינים של מלונות.
 6. rationale: שניים עד שלושה משפטים בעברית שמסבירים את ההחלטה, רק על סמך המספרים שקיבלת.
+7. שמות היעדים: ETH = אילת, ATH = אתונה, LON = לונדון. השתמש בשמות האלה בלבד.
 
 החזר רק את האובייקט המבוקש.

@@ -2,23 +2,64 @@
   "trip_days": [
     {
       "date": "2027-03-11",
-      "weekday": "thu"
+      "weekday": "thu",
+      "runnable_activities": [
+        "A-ETH-01 13:30-17:00",
+        "A-ETH-03 13:30-16:00",
+        "A-ETH-04 17:00-19:00",
+        "A-ETH-05 13:30-23:00",
+        "A-ETH-06 13:30-22:00",
+        "A-ETH-07 20:30-23:30",
+        "A-ETH-08 13:30-18:00",
+        "A-ETH-09 13:30-23:00",
+        "A-ETH-10 21:00-23:30"
+      ]
     },
     {
       "date": "2027-03-12",
-      "weekday": "fri"
+      "weekday": "fri",
+      "runnable_activities": [
+        "A-ETH-01 08:30-17:00",
+        "A-ETH-02 08:00-14:00",
+        "A-ETH-03 09:00-13:00",
+        "A-ETH-04 17:00-19:00",
+        "A-ETH-05 12:00-15:00",
+        "A-ETH-06 12:00-15:00",
+        "A-ETH-07 20:30-23:30",
+        "A-ETH-08 10:00-14:00",
+        "A-ETH-09 12:00-23:00",
+        "A-ETH-10 21:00-23:30"
+      ]
     },
     {
       "date": "2027-03-13",
-      "weekday": "sat"
+      "weekday": "sat",
+      "runnable_activities": [
+        "A-ETH-01 08:30-17:00",
+        "A-ETH-07 20:30-23:30",
+        "A-ETH-10 21:00-23:30"
+      ]
     },
     {
       "date": "2027-03-14",
-      "weekday": "sun"
+      "weekday": "sun",
+      "runnable_activities": [
+        "A-ETH-01 08:30-17:00",
+        "A-ETH-02 08:00-17:00",
+        "A-ETH-03 09:00-16:00",
+        "A-ETH-04 17:00-19:00",
+        "A-ETH-05 12:00-23:00",
+        "A-ETH-06 12:00-22:00",
+        "A-ETH-07 20:30-23:30",
+        "A-ETH-08 10:00-18:00",
+        "A-ETH-09 12:00-23:00",
+        "A-ETH-10 21:00-23:30"
+      ]
     },
     {
       "date": "2027-03-15",
-      "weekday": "mon"
+      "weekday": "mon",
+      "runnable_activities": []
     }
   ],
   "first_day_earliest_start": "13:30",
@@ -92,7 +133,8 @@
       "hours_override": {},
       "steps": 8,
       "quiet": true,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-02",
@@ -118,7 +160,8 @@
       },
       "steps": 2,
       "quiet": false,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-03",
@@ -144,7 +187,10 @@
       },
       "steps": 40,
       "quiet": false,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": [
+        "dana"
+      ]
     },
     {
       "id": "A-ETH-04",
@@ -165,7 +211,8 @@
       "hours_override": {},
       "steps": 6,
       "quiet": true,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-05",
@@ -191,7 +238,8 @@
       },
       "steps": 0,
       "quiet": false,
-      "vegetarian_ok": false
+      "vegetarian_ok": false,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-06",
@@ -217,7 +265,8 @@
       },
       "steps": 0,
       "quiet": false,
-      "vegetarian_ok": true
+      "vegetarian_ok": true,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-07",
@@ -239,7 +288,8 @@
       "hours_override": {},
       "steps": 0,
       "quiet": false,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-08",
@@ -265,7 +315,8 @@
       },
       "steps": 0,
       "quiet": true,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-09",
@@ -286,7 +337,8 @@
       "hours_override": {},
       "steps": 0,
       "quiet": false,
-      "vegetarian_ok": false
+      "vegetarian_ok": false,
+      "steps_blocked_for": []
     },
     {
       "id": "A-ETH-10",
@@ -308,7 +360,8 @@
       "hours_override": {},
       "steps": 2,
       "quiet": false,
-      "vegetarian_ok": null
+      "vegetarian_ok": null,
+      "steps_blocked_for": []
     }
   ]
 }

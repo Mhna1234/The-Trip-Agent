@@ -18,7 +18,8 @@ from trip_team.core.protocol import (
     LogisticsProposal,
     new_violation,
 )
-from trip_team.core.review import check_plan_violations, review_as
+from trip_team.core.review import check_plan_violations, hotel_wish_tradeoffs, review_as
+from trip_team.core.tools import hotel_fits, hotels_in
 from trip_team.core.world import catalog, load_scenario_model
 from trip_team.llm import ask, get_llm
 
@@ -52,6 +53,21 @@ def menu(scenario: Scenario, options: dict[str, Analysis]) -> list[dict]:
                     {k: h[k] for k in ("id", "name", "stars", "quiet", "steps")}
                     for h in hotels.values()
                 ],
+                "rooms": [
+                    {"hotel_id": x["hotel_id"], **r}
+                    for x in plan["lodging"]
+                    for r in x["rooms"]
+                ],
+                "all_hotels_in_destination": [
+                    {
+                        **{k: h[k] for k in ("id", "stars", "quiet", "steps")},
+                        "room_price_per_night": dict(h["room_price_per_night"]),
+                        "unreachable_for": [
+                            t.id for t in scenario.travelers if not hotel_fits(h, t)
+                        ],
+                    }
+                    for h in hotels_in(destination)
+                ],
             }
         )
     return rows
@@ -81,7 +97,12 @@ def propose(
     violations=(),
 ) -> LogisticsProposal:
     user = _context(scenario, options, budget) + feedback_text(previous, violations)
-    return ask(llm, LogisticsProposal, PROMPT_PATH.read_text(encoding="utf-8"), user)
+    proposal = ask(llm, LogisticsProposal, PROMPT_PATH.read_text(encoding="utf-8"), user)
+    # Hotel wishes are facts about the code-chosen plan, so code states them instead of the model.
+    chosen = options.get(proposal.destination)
+    feasible = chosen is not None and chosen.outcome is Outcome.FEASIBLE
+    notes = hotel_wish_tradeoffs(scenario, chosen.plan) if feasible else []
+    return proposal.model_copy(update={"tradeoffs": notes})
 
 
 def check(proposal: LogisticsProposal, options: dict[str, Analysis]) -> list[ConstraintViolation]:

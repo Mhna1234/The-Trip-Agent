@@ -6,7 +6,7 @@
     "אתונה: הדרכון של יעל לא עומד בכללי הכניסה",
     "לונדון: התוכנית החוקית הזולה ביותר עולה 21,305 ₪, מעל תקציב הקבוצה (17,000 ₪)"
   ],
-  "question_for_human": "נועה, לא ניתן לקיים את הטיול כי יש שלושה אילוצים שלא מתקיימים: היעד באילת בארץ (וההנהלה דרשה חו\"ל), ליעל אין דרכון מתאים ליוון, והטיול ללונדון חורג מהתקציב. באיזו מגבלה תרצי לשחרר כדי שנוכל להמשיך? הנה החלופות האפשריות לכל שחרור.",
+  "question_for_human": "כרגע לא ניתן לארגן את הטיול כי כל האפשרויות עומדות בניגוד לאחד או יותר מהאילוצים: טיול בארץ בלבד, בעיית דרכון של יעל, או חריגה מהתקציב. האם אפשר לשחרר אחד מהאילוצים – למשל לאפשר טיול בארץ (ETH), לוותר על השתתפות של יעל (ATH), להתעלם מכלל הדרכון (ATH), או לחרוג מהתקציב (LON)?",
   "alternatives": [
     {
       "status": "feasible",
@@ -79,16 +79,163 @@
         }
       ],
       "documents": [],
+      "days": [
+        {
+          "date": "2027-03-07",
+          "items": [
+            {
+              "activity_id": "A-ETH-01",
+              "start": "13:30",
+              "end": "16:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-04",
+              "start": "17:00",
+              "end": "19:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-07",
+              "start": "20:30",
+              "end": "23:30",
+              "traveler_ids": [
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-ETH-02",
+              "start": "08:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-08",
+              "start": "14:00",
+              "end": "16:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-10",
+              "start": "21:00",
+              "end": "23:30",
+              "traveler_ids": [
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-ETH-06",
+              "start": "12:00",
+              "end": "13:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-07",
+              "start": "20:30",
+              "end": "23:30",
+              "traveler_ids": [
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": [
+            {
+              "activity_id": "A-ETH-01",
+              "start": "08:30",
+              "end": "11:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ETH-04",
+              "start": "17:00",
+              "end": "19:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "items": []
+        }
+      ],
       "budget": {
-        "total": 6240,
+        "total": 11360,
         "by_category": {
           "transport": 1200,
           "lodging": 5040,
-          "activities": 0,
+          "activities": 5120,
           "documents": 0,
           "local_transport": 0
         }
       },
+      "tradeoffs": [
+        {
+          "issue": "טיול בארץ",
+          "decision": "החלופה הזאת משחררת את האילוץ",
+          "reason": "אילת בארץ, וההנהלה דרשה טיול בחו\"ל"
+        }
+      ],
       "relaxes": [
         "abroad_only"
       ]
@@ -155,16 +302,142 @@
         }
       ],
       "documents": [],
+      "days": [
+        {
+          "date": "2027-03-07",
+          "items": [
+            {
+              "activity_id": "A-ATH-04",
+              "start": "10:30",
+              "end": "12:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "13:00",
+              "end": "14:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-08",
+              "start": "20:30",
+              "end": "23:30",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-ATH-09",
+              "start": "10:30",
+              "end": "12:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-05",
+              "start": "13:00",
+              "end": "18:00",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-ATH-02",
+              "start": "09:30",
+              "end": "11:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-03",
+              "start": "12:00",
+              "end": "14:30",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": [
+            {
+              "activity_id": "A-ATH-01",
+              "start": "09:00",
+              "end": "12:00",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-07",
+              "start": "12:30",
+              "end": "13:30",
+              "traveler_ids": [
+                "noa",
+                "ran"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "items": []
+        }
+      ],
       "budget": {
-        "total": 9140,
+        "total": 12400,
         "by_category": {
           "transport": 5200,
           "lodging": 3440,
-          "activities": 0,
+          "activities": 3260,
           "documents": 0,
           "local_transport": 500
         }
       },
+      "tradeoffs": [
+        {
+          "issue": "לא כולם נוסעים",
+          "decision": "החלופה הזאת משחררת את האילוץ",
+          "reason": "לא נוסעים בחלופה הזאת: יעל"
+        }
+      ],
       "relaxes": [
         "everyone_travels"
       ]
@@ -240,16 +513,152 @@
         }
       ],
       "documents": [],
+      "days": [
+        {
+          "date": "2027-03-07",
+          "items": [
+            {
+              "activity_id": "A-ATH-04",
+              "start": "10:30",
+              "end": "12:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-06",
+              "start": "13:00",
+              "end": "14:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-08",
+              "start": "20:30",
+              "end": "23:30",
+              "traveler_ids": [
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-ATH-09",
+              "start": "10:30",
+              "end": "12:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-03",
+              "start": "13:00",
+              "end": "15:30",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-10",
+              "start": "18:30",
+              "end": "20:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-ATH-02",
+              "start": "09:30",
+              "end": "11:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            },
+            {
+              "activity_id": "A-ATH-05",
+              "start": "12:00",
+              "end": "17:00",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": [
+            {
+              "activity_id": "A-ATH-03",
+              "start": "10:30",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "items": []
+        }
+      ],
       "budget": {
-        "total": 11205,
+        "total": 15410,
         "by_category": {
           "transport": 6500,
           "lodging": 4080,
-          "activities": 0,
+          "activities": 4205,
           "documents": 0,
           "local_transport": 625
         }
       },
+      "tradeoffs": [
+        {
+          "issue": "התעלמות מכלל הדרכון",
+          "decision": "החלופה הזאת משחררת את האילוץ",
+          "reason": "הדרכון של יעל לא עומד בכלל הכניסה לאתונה"
+        }
+      ],
       "relaxes": [
         "passport"
       ]
@@ -327,6 +736,93 @@
             "ran",
             "yael"
           ]
+        }
+      ],
+      "days": [
+        {
+          "date": "2027-03-07",
+          "items": []
+        },
+        {
+          "date": "2027-03-08",
+          "items": [
+            {
+              "activity_id": "A-LON-04",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "items": [
+            {
+              "activity_id": "A-LON-10",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "items": [
+            {
+              "activity_id": "A-LON-01",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "items": [
+            {
+              "activity_id": "A-LON-04",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "tradeoffs": [
+        {
+          "issue": "חריגה מהתקציב",
+          "decision": "החלופה הזאת משחררת את האילוץ",
+          "reason": "העלות 21,305 ₪ גבוהה ב-4,305 ₪ מהתקציב הקבוצתי (17,000 ₪)"
+        },
+        {
+          "issue": "חיי לילה",
+          "decision": "איתי: הרצון לא נענה במסלול",
+          "reason": "לא שובצה למטייל אף פעילות בקטגוריה nightlife (רצון: חיי לילה).",
+          "traveler_id": "itai"
         }
       ],
       "budget": {

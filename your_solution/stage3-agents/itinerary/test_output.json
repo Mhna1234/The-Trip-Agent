@@ -6,11 +6,28 @@
         "items": [
           {
             "activity_id": "A-ETH-01",
-            "start": "14:00",
-            "end": "17:00",
+            "start": "13:30",
+            "end": "16:30",
             "traveler_ids": [
               "noa",
               "dana",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "17:00",
+            "end": "18:30",
+            "traveler_ids": [
+              "itai"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
               "itai",
               "ran",
               "yael"
@@ -23,25 +40,32 @@
         "items": [
           {
             "activity_id": "A-ETH-02",
-            "start": "08:00",
-            "end": "13:00",
-            "traveler_ids": [
-              "noa",
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
-          {
-            "activity_id": "A-ETH-06",
-            "start": "13:30",
-            "end": "15:00",
+            "start": "08:30",
+            "end": "13:30",
             "traveler_ids": [
               "noa",
               "dana",
               "itai",
               "ran",
               "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "start": "14:00",
+            "end": "16:00",
+            "traveler_ids": [
+              "noa",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "ran"
             ]
           }
         ]
@@ -50,13 +74,12 @@
         "date": "2027-03-13",
         "items": [
           {
-            "activity_id": "A-ETH-08",
-            "start": "10:00",
-            "end": "12:00",
+            "activity_id": "A-ETH-01",
+            "start": "08:30",
+            "end": "11:30",
             "traveler_ids": [
               "noa",
               "dana",
-              "itai",
               "ran",
               "yael"
             ]
@@ -66,6 +89,17 @@
       {
         "date": "2027-03-14",
         "items": [
+          {
+            "activity_id": "A-ETH-03",
+            "start": "09:00",
+            "end": "11:00",
+            "traveler_ids": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
           {
             "activity_id": "A-ETH-04",
             "start": "17:00",
@@ -77,55 +111,16 @@
               "ran",
               "yael"
             ]
-          },
-          {
-            "activity_id": "A-ETH-07",
-            "start": "20:30",
-            "end": "23:30",
-            "traveler_ids": [
-              "itai"
-            ]
           }
         ]
       }
     ],
-    "tradeoffs": [
-      {
-        "issue": "טיול ג'יפים בהרי אילת לא שובץ לדנה",
-        "decision": "דנה לא משתתפת בטיול ג'יפים",
-        "reason": "מספר הצעדים בפעילות (2) נמוך מהמגבלה של דנה (10), אך היא לא הביעה רצון לפעילות זו והעדפתי לשבץ אותה בפעילויות אחרות.",
-        "traveler_id": "dana"
-      },
-      {
-        "issue": "חיי לילה - בר ומועדון 'אלמוג' שובץ רק לאיתי",
-        "decision": "רק איתי משתתף בפעילות חיי לילה",
-        "reason": "איתי היחיד שביקש חיי לילה, ולכן שאר הקבוצה לא שובצה לפעילות זו.",
-        "traveler_id": "noa"
-      },
-      {
-        "issue": "חיי לילה - בר ומועדון 'אלמוג' שובץ רק לאיתי",
-        "decision": "רק איתי משתתף בפעילות חיי לילה",
-        "reason": "איתי היחיד שביקש חיי לילה, ולכן שאר הקבוצה לא שובצה לפעילות זו.",
-        "traveler_id": "dana"
-      },
-      {
-        "issue": "חיי לילה - בר ומועדון 'אלמוג' שובץ רק לאיתי",
-        "decision": "רק איתי משתתף בפעילות חיי לילה",
-        "reason": "איתי היחיד שביקש חיי לילה, ולכן שאר הקבוצה לא שובצה לפעילות זו.",
-        "traveler_id": "ran"
-      },
-      {
-        "issue": "חיי לילה - בר ומועדון 'אלמוג' שובץ רק לאיתי",
-        "decision": "רק איתי משתתף בפעילות חיי לילה",
-        "reason": "איתי היחיד שביקש חיי לילה, ולכן שאר הקבוצה לא שובצה לפעילות זו.",
-        "traveler_id": "yael"
-      }
-    ],
-    "rationale": "המסלול משלב טבע, שקט ורוגע, עם דגש על רצונות נועה (שקט, טבע) ואיתי (חיי לילה). דנה שובצה רק לפעילויות עם מעט צעדים. איתי קיבל פעילות חיי לילה. המסעדה שנבחרה מתאימה גם לצמחונים. נשמרו מגבלות התקציב והזמנים."
+    "tradeoffs": [],
+    "rationale": "שובצו ארבעה ימים עם פעילויות מגוונות: טבע, תרבות, אוכל, חיי לילה ורגיעה."
   },
   "open_violations": [
     {
-      "constraint_id": "closed_activity",
+      "constraint_id": "opening_hours",
       "detected_by": "oracle",
       "repair_owner": "itinerary",
       "affected_traveler_ids": [],
@@ -134,7 +129,7 @@
       ],
       "expected_value": null,
       "actual_value": null,
-      "explanation": "activity: A-ETH-08 (ספא ובריכת מים מינרליים) סגורה ביום שבת (2027-03-13)"
+      "explanation": "activity: A-ETH-08 פתוחה 10:00-14:00 ביום שישי, והתוכנית 14:00-16:00"
     }
   ],
   "model": "gpt-4.1"

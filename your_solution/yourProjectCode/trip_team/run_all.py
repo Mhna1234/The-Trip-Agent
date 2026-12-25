@@ -5,7 +5,8 @@
 
 A scenario's files are written only if the plan passes the official schema and validator and the
 trace passes the trace check. Otherwise the run is reported as an execution failure and nothing
-is written (an execution failure is never disguised as an infeasible plan).
+is written (an execution failure is never disguised as an infeasible plan). The same goes for an
+exhausted revision limit: it is escalated to a human and no incomplete plan is written.
 """
 import argparse
 import json
@@ -21,8 +22,11 @@ SCENARIOS = ("s1", "s2", "s3", "s4")
 
 def run_and_export(scenario_id: str, llm) -> bool:
     state = run_scenario(scenario_id, llm)
-    plan, trace = state["result"]["plan"], state["trace"]
     status = state["result"]["status"]
+    if status == "escalated":
+        print(f"{scenario_id}: revision limit reached, escalated to a human: nothing written")
+        return False
+    plan, trace = state["result"]["plan"], state["trace"]
     failures, warnings, _ = check_final_plan(scenario_id, plan)
     trace_failures, trace_warnings = check_trace(scenario_id, trace, status)
     for line in [*warnings, *trace_warnings]:

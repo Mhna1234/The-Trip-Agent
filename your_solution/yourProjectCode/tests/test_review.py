@@ -260,3 +260,67 @@ def test_assembled_plan_has_no_null_fields():
     )
     plan = review.assemble_plan(scenario, analyze(scenario).plan, itinerary)
     assert plan["tradeoffs"] == [{"issue": "a", "decision": "b", "reason": "c"}]
+
+
+def test_wish_tradeoffs_are_computed_from_the_dataset_not_written_by_the_model():
+    scenario = load_scenario_model("s2")
+    skeleton = analyze(scenario).plan
+    (quiet,) = review.hotel_wish_tradeoffs(scenario, skeleton)
+    assert quiet.traveler_id == "noa" and "H-ETH-3" in quiet.decision
+    assert "H-ETH-1" in quiet.reason  # a quiet hotel exists but was not the cheapest legal plan
+    item = {"activity_id": "A-ETH-01", "start": "14:00", "end": "17:00", "traveler_ids": ["noa"]}
+    itinerary = ItineraryProposal(
+        days=[{"date": "2027-03-11", "items": [item]}], tradeoffs=[], rationale="x"
+    )
+    (night,) = review.activity_wish_tradeoffs(scenario, skeleton, itinerary)
+    assert night.traveler_id == "itai" and night.issue == "חיי לילה"  # Noa's nature wish is met
+
+
+def test_every_trip_date_is_listed_and_duplicate_dates_are_merged():
+    scenario = load_scenario_model("s2")
+    item = {"start": "09:00", "end": "12:00", "traveler_ids": ["noa"]}
+    itinerary = ItineraryProposal(
+        days=[
+            {"date": "2027-03-12", "items": [{"activity_id": "A-ETH-01", **item}]},
+            {"date": "2027-03-12", "items": [{"activity_id": "A-ETH-04", **item}]},
+            {"date": "2027-04-01", "items": []},
+        ],
+        tradeoffs=[],
+        rationale="x",
+    )
+    days = review.assemble_plan(scenario, analyze(scenario).plan, itinerary)["days"]
+    assert [d["date"] for d in days] == [
+        "2027-03-11", "2027-03-12", "2027-03-13", "2027-03-14", "2027-03-15", "2027-04-01",
+    ]  # fmt: skip
+    assert [len(d["items"]) for d in days] == [0, 2, 0, 0, 0, 0]
+
+
+def test_an_empty_schedule_is_a_gap():
+    scenario = load_scenario_model("s2")
+    plain = ItineraryProposal(days=[], tradeoffs=[], rationale="x")
+    empty = review.assemble_plan(scenario, analyze(scenario).plan, plain)
+    (gap,) = review.itinerary_gaps(scenario, empty)
+    assert gap.constraint_id == "schedule_format" and gap.repair_owner == "itinerary"
+
+
+def test_a_day_without_activities_is_a_gap_only_when_one_could_be_scheduled():
+    scenario = load_scenario_model("s2")
+    skeleton = analyze(scenario).plan
+    item = {"activity_id": "A-ETH-01", "start": "09:00", "end": "12:00", "traveler_ids": ["noa"]}
+    itinerary = ItineraryProposal(
+        days=[{"date": "2027-03-12", "items": [item]}], tradeoffs=[], rationale="x"
+    )
+    plan = review.assemble_plan(scenario, skeleton, itinerary)
+    gaps = review.itinerary_gaps(scenario, plan)
+    # Thursday (arrival), Saturday and Sunday could hold an activity. Monday's bus leaves too early.
+    assert [g.explanation.split()[2] for g in gaps] == ["2027-03-11", "2027-03-13", "2027-03-14"]
+    assert all("A-ETH-" in g.explanation and g.repair_owner == "itinerary" for g in gaps)
+    # With the budget relaxed only free activities count, and Eilat has none.
+    assert review.itinerary_gaps(scenario, plan, ["budget"]) == []
+
+
+def test_relaxed_constraints_are_not_vetoed_but_everything_else_still_is():
+    scenario = load_scenario_model("s4")
+    plan = {**analyze(scenario, ["abroad_only"]).plan}
+    assert ids(review.check_plan_violations(scenario, plan)) == ["abroad_only"]
+    assert review.check_plan_violations(scenario, plan, relaxed=["abroad_only"]) == []

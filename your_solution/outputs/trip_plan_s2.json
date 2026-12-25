@@ -76,11 +76,28 @@
       "items": [
         {
           "activity_id": "A-ETH-01",
-          "start": "14:00",
-          "end": "17:00",
+          "start": "13:30",
+          "end": "16:30",
           "traveler_ids": [
             "noa",
             "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "17:00",
+          "end": "18:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
             "itai",
             "ran",
             "yael"
@@ -93,23 +110,37 @@
       "items": [
         {
           "activity_id": "A-ETH-02",
-          "start": "08:00",
-          "end": "13:00",
+          "start": "08:30",
+          "end": "13:30",
           "traveler_ids": [
             "noa",
+            "dana",
             "itai",
             "ran",
             "yael"
           ]
         },
         {
-          "activity_id": "A-ETH-06",
-          "start": "13:30",
-          "end": "15:00",
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "08:30",
+          "end": "11:30",
           "traveler_ids": [
             "noa",
             "dana",
-            "itai",
             "ran",
             "yael"
           ]
@@ -119,6 +150,17 @@
     {
       "date": "2027-03-14",
       "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
         {
           "activity_id": "A-ETH-04",
           "start": "17:00",
@@ -130,55 +172,28 @@
             "ran",
             "yael"
           ]
-        },
-        {
-          "activity_id": "A-ETH-07",
-          "start": "20:30",
-          "end": "23:30",
-          "traveler_ids": [
-            "itai"
-          ]
         }
       ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": []
     }
   ],
   "tradeoffs": [
     {
-      "issue": "היעדר שקט במלון",
-      "decision": "נבחר מלון שאינו שקט",
-      "reason": "נועה ביקשה שקט, אך שני המלונות באילת אינם שקטים לפי התפריט.",
-      "traveler_id": "noa"
-    },
-    {
-      "issue": "לא שובצה פעילות ליום שבת",
-      "decision": "לא שובצה פעילות בשבת",
-      "reason": "לא נמצאה פעילות פתוחה בשבת המתאימה לרצונות ולמגבלות הקבוצה."
-    },
-    {
-      "issue": "טיול ג'יפים בהרי אילת לא שובץ לדנה",
-      "decision": "דנה לא משתתפת בטיול הג'יפים",
-      "reason": "דנה לא הביעה רצון להשתתף, והעדפנו להעדיף את רצונות המטיילים האחרים.",
-      "traveler_id": "dana"
-    },
-    {
-      "issue": "חיי לילה - בר ומועדון 'אלמוג' שובץ רק לאיתי",
-      "decision": "רק איתי משתתף בפעילות חיי הלילה",
-      "reason": "איתי היחיד שביקש חיי לילה, ולכן שאר הקבוצה לא שובצה לפעילות זו.",
-      "traveler_id": "noa"
-    },
-    {
-      "issue": "שקט - פעילות שקטה אחת בלבד שובצה לנועה",
-      "decision": "שובצה פעילות שקטה אחת בלבד (שנורקלינג ושייט שקיעה)",
-      "reason": "היו מגבלות זמן ותקציב, ולכן לא ניתן היה לשבץ יותר פעילויות שקטות לנועה.",
+      "issue": "שקט",
+      "decision": "נועה שובץ/ה ב-H-ETH-3, מלון שאינו שקט",
+      "reason": "המלון נבחר בקוד כתוכנית החוקית הזולה ביותר. מלון שקט נגיש קיים ביעד (H-ETH-1) אך לא נבחר.",
       "traveler_id": "noa"
     }
   ],
   "budget": {
-    "total": 8735,
+    "total": 9310,
     "by_category": {
       "transport": 1200,
       "lodging": 5040,
-      "activities": 2495,
+      "activities": 3070,
       "documents": 0,
       "local_transport": 0
     }

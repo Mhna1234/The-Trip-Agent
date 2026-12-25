@@ -9,7 +9,7 @@ python -m pip install -r requirements.txt
 cp .env.example .env                      # ממלאים OPENAI_API_KEY (ואפשר OPENAI_MODEL, ברירת מחדל gpt-4.1)
 python -m trip_team.run_all               # מריץ את הצוות על s1..s4 וכותב את 8 הקבצים ל-your_solution/outputs/
 python -m pytest                          # בדיקות (בלי מפתח ובלי קריאות למודל)
-python ../../instructions_and_data/selfValidationTool/validate.py   # הבודק הרשמי
+python ../../instructions_and_data/selfValidationTool/validate.py   # הבודק הרשמי (ב-Windows קודם PYTHONUTF8=1)
 ```
 
 אפשר גם תרחיש אחד: `python -m trip_team.run_all s2`. כל סוכן רץ גם לבד (שלב 3): `python -m trip_team.agents.budget s2` (וכך `logistics`, `itinerary`). הסוכן היחיד משלב 1: `python -m trip_team.single_agent s2 s3`.

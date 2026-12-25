@@ -112,6 +112,42 @@ def _clock(minutes: int) -> str:
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
+def activity_window(
+    activity: Mapping, date: dt.date, earliest: str | None = None, latest: str | None = None
+) -> tuple[str, str] | None:
+    """When an activity can run in full on a date, as (from, to) HH:MM, or None.
+
+    Combines the opening days and hours (with the weekday override), the earliest start on the
+    arrival day and the latest end on the departure day, and the activity's minimum duration.
+    """
+    day = weekday(date)
+    if day not in activity["days"]:
+        return None
+    opens, closes = activity.get("hours_override", {}).get(day) or (
+        activity["open"],
+        activity["close"],
+    )
+    low = max(_minutes(opens), _minutes(earliest) if earliest else 0)
+    high = min(_minutes(closes), _minutes(latest) if latest else 24 * 60)
+    return (_clock(low), _clock(high)) if high - low >= activity["duration_min"] else None
+
+
+def runnable_activities(
+    plan: Mapping, scenario: Scenario, date: dt.date
+) -> dict[str, tuple[str, str]]:
+    """Activity id -> (from, to) for the plan's destination activities that fit the date."""
+    start, end, _ = trip_window(scenario)
+    earliest, latest = ticket_limits(plan)
+    windows = {
+        a["id"]: activity_window(
+            a, date, earliest if date == start else None, latest if date == end else None
+        )
+        for a in catalog().activities.values()
+        if a["city"] == plan["destination"]
+    }
+    return {activity_id: window for activity_id, window in windows.items() if window}
+
+
 @dataclass(frozen=True)
 class CostBreakdown:
     total: float

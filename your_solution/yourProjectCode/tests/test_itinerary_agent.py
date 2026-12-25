@@ -39,6 +39,35 @@ def test_context_has_only_the_chosen_destinations_activities_with_real_hours():
     assert "fri" in friday_only["hours_override"]
 
 
+def test_context_lists_only_the_travelers_of_the_plan():
+    scenario = load_scenario_model("s4")
+    skeleton = analyze(scenario, ["everyone_travels"]).plan
+    data = json.loads(itinerary._context(scenario, skeleton))
+    assert {t["id"] for t in data["travelers"]} == set(skeleton["traveler_ids"]) != set(EVERYONE)
+
+
+def test_the_models_own_tradeoffs_are_replaced_by_computed_ones(scripted_llm):
+    scenario, skeleton = s2()
+    invented = [{"issue": "x", "decision": "y", "reason": "no Saturday activity is open"}]
+    answer = one_item("2027-03-12", "09:00", "12:00")
+    llm = scripted_llm(answer.model_copy(update={"tradeoffs": invented}))
+    result = itinerary.propose(scenario, llm, skeleton)
+    assert [t.traveler_id for t in result.tradeoffs] == ["itai"]  # only Itai's nightlife is unmet
+
+
+def test_runnable_activities_follow_days_hours_overrides_and_trip_windows():
+    scenario, skeleton = s2()
+    data = json.loads(itinerary._context(scenario, skeleton))
+    days = {d["date"]: d["runnable_activities"] for d in data["trip_days"]}
+    assert "A-ETH-01 13:30-17:00" in days["2027-03-11"]  # bus arrives 13:00, 30 min to the hotel
+    assert "A-ETH-02 08:00-14:00" in days["2027-03-12"]  # Friday hours override
+    saturday = " ".join(days["2027-03-13"])
+    assert "A-ETH-07" in saturday and "A-ETH-08" not in saturday  # the spa is closed on Saturday
+    assert days["2027-03-15"] == []  # the bus home leaves too early for any activity
+    jeep = next(a for a in data["activities"] if a["id"] == "A-ETH-03")
+    assert jeep["steps_blocked_for"] == ["dana"]  # 40 steps against her limit of 10
+
+
 def test_arrival_and_departure_limits_match_the_official_validator():
     scenario, skeleton = s2()
     earliest, latest = ticket_limits(skeleton)

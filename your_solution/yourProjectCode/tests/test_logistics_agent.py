@@ -27,6 +27,18 @@ def test_menu_has_only_destinations_that_are_legal_for_everyone():
     assert logistics.menu(s4, by_destination(s4)) == []
 
 
+def test_menu_lists_every_hotel_with_its_facts_and_who_sleeps_where():
+    scenario = load_scenario_model("s2")
+    (row,) = logistics.menu(scenario, by_destination(scenario))
+    hotels = {h["id"]: h for h in row["all_hotels_in_destination"]}
+    assert set(hotels) == {"H-ETH-1", "H-ETH-2", "H-ETH-3"} and hotels["H-ETH-1"]["quiet"]
+    assert hotels["H-ETH-3"]["unreachable_for"] == ["dana"]  # 24 steps against her limit of 10
+    assert {r["hotel_id"] for r in row["rooms"]} == {x["id"] for x in row["hotels"]}
+    assert sorted(i for r in row["rooms"] for i in r["traveler_ids"]) == sorted(
+        t.id for t in scenario.travelers
+    )
+
+
 def test_prompt_contains_the_menu_the_wishes_and_the_budget_ranking(scripted_llm):
     scenario = load_scenario_model("s2")
     options = by_destination(scenario)
@@ -38,6 +50,15 @@ def test_prompt_contains_the_menu_the_wishes_and_the_budget_ranking(scripted_llm
     assert data["budget_agent"]["preferred_destinations"] == ["ETH"]
     assert any(t["wishes"] for t in data["travelers"])
     assert "אתה סוכן הלוגיסטיקה" in llm.calls[0]["system"]
+
+
+def test_the_models_own_tradeoffs_are_replaced_by_computed_ones(scripted_llm):
+    scenario = load_scenario_model("s2")
+    invented = [{"issue": "x", "decision": "y", "reason": "both Eilat hotels are not quiet"}]
+    llm = scripted_llm(LogisticsProposal(destination="ETH", tradeoffs=invented, rationale="x"))
+    result = logistics.propose(scenario, llm, by_destination(scenario), BUDGET)
+    assert [t.traveler_id for t in result.tradeoffs] == ["noa"]
+    assert "H-ETH-1" in result.tradeoffs[0].reason
 
 
 def test_a_destination_outside_the_menu_is_vetoed():

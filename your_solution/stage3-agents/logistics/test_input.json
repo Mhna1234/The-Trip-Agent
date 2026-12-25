@@ -40,7 +40,7 @@
     "preferred_destinations": [
       "ETH"
     ],
-    "rationale": "היעד היחיד האפשרי הוא ETH, כי ATH ו-LON חסומים. הרצפה של ETH נמוכה משמעותית מהתקציב, ולכן ניתן להקצות סכום גבוה לפעילויות, מה שמתאים לרצונות המטיילים (טבע, חיי לילה). כל הקטגוריות עומדות בדרישות הרצפה."
+    "rationale": "היעד היחיד האפשרי הוא ETH, כי ATH ו-LON חסומים. הרצפה של ETH היא 6240 ש\"ח, ולכן הקציתי ללינה ותחבורה את המינימום, ואת כל היתרה לפעילויות. יש מרווח תקציבי גבוה לקבוצה, אך רן מוגבל להוצאה אישית של 3200 ש\"ח."
   },
   "menu": [
     {
@@ -80,6 +80,68 @@
           "stars": 2,
           "quiet": false,
           "steps": 24
+        }
+      ],
+      "rooms": [
+        {
+          "hotel_id": "H-ETH-2",
+          "room_type": "single",
+          "traveler_ids": [
+            "dana"
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-3",
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "itai"
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-3",
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "all_hotels_in_destination": [
+        {
+          "id": "H-ETH-1",
+          "stars": 4,
+          "quiet": true,
+          "steps": 0,
+          "room_price_per_night": {
+            "single": 600,
+            "double": 900
+          },
+          "unreachable_for": []
+        },
+        {
+          "id": "H-ETH-2",
+          "stars": 3,
+          "quiet": false,
+          "steps": 4,
+          "room_price_per_night": {
+            "single": 500,
+            "double": 700
+          },
+          "unreachable_for": []
+        },
+        {
+          "id": "H-ETH-3",
+          "stars": 2,
+          "quiet": false,
+          "steps": 24,
+          "room_price_per_night": {
+            "single": 250,
+            "double": 380
+          },
+          "unreachable_for": [
+            "dana"
+          ]
         }
       ]
     }
